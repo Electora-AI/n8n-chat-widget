@@ -945,6 +945,7 @@
             messagesContainer.appendChild(botMessage);
             
             // Start typing effect
+            console.log('Starting typing effect for chat response...');
             await typewriterEffect(botMessage, processedText);
         } catch (error) {
             console.error('Message submission error:', error);
