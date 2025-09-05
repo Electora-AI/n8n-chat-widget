@@ -937,13 +937,15 @@
             // Remove typing indicator
             messagesContainer.removeChild(typingIndicator);
             
-            // Display bot response with clickable links and images
+            // Display bot response with clickable links and typing effect
             const botMessage = document.createElement('div');
             botMessage.className = 'chat-bubble bot-bubble';
             const responseText = Array.isArray(responseData) ? responseData[0].output : responseData.output;
-            botMessage.innerHTML = linkifyText(responseText);
+            const processedText = linkifyText(responseText);
             messagesContainer.appendChild(botMessage);
-            messagesContainer.scrollTop = messagesContainer.scrollHeight;
+            
+            // Start typing effect
+            await typewriterEffect(botMessage, processedText);
         } catch (error) {
             console.error('Message submission error:', error);
             
